@@ -648,6 +648,21 @@ body {
     align-items: center;
 }
 
+/* Left column: "Get In Touch" only (learn more / service pages) */
+.contact-heading-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.contact-heading-wrap h2 {
+    color: #fff;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 0;
+    text-align: center;
+}
+
 .contact-info {
     text-align: left;
     max-width: 500px;
@@ -1402,7 +1417,7 @@ body {
 }
 
 /* Ensure modals are visible */
-.alert-modal, .success-modal, .image-modal {
+.alert-modal, .success-modal {
     z-index: 99999 !important;
     display: none !important;
 }

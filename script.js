@@ -1025,7 +1025,7 @@ const serviceData = {
     rubbish: {
         title: 'Rubbish Collection',
         icon: 'fas fa-truck',
-        description: 'Efficient waste removal and rubbish collection services for homes and businesses across London. We provide reliable and timely collection services.',
+        description: 'Efficient waste removal and rubbish collection services for homes and businesses across Brighton +50 miles surrounding areas. We provide reliable and timely collection services.',
         features: [
             'Regular collection schedules',
             'One-time removal services',
@@ -1245,7 +1245,7 @@ function initTimeBasedPopup() {
             trackEvent('popup_show', 'time_based', 'time_based_popup', 1);
             startPopupTimer();
         }
-    }, 30000); // 30 seconds
+    }, 120000); // 2 minutes
 }
 
 // Popup Timer Countdown
@@ -1301,22 +1301,13 @@ document.addEventListener('DOMContentLoaded', function() {
     // Show urgency banner
     showUrgencyBanner();
     
-    // Initialize exit intent (with delay to avoid immediate trigger)
-    setTimeout(() => {
-        initExitIntent();
-    }, 2000);
-    
-    // Initialize time-based popup
+    // Initialize time-based popup (after 2 min)
     initTimeBasedPopup();
     
     // Close popups when clicking outside
     window.addEventListener('click', function(event) {
-        const exitIntentPopup = document.getElementById('exitIntentPopup');
         const timeBasedPopup = document.getElementById('timeBasedPopup');
         
-        if (event.target === exitIntentPopup) {
-            closeExitIntentPopup();
-        }
         if (event.target === timeBasedPopup) {
             closeTimeBasedPopup();
         }

@@ -1,6 +1,6 @@
 # Lustro Solutions Co - Professional Cleaning Services Landing Page
 
-A modern, dark-themed landing page for Lustro Solutions Co, a professional cleaning service company based in London, UK.
+A modern, dark-themed landing page for Lustro Solutions Co, a professional cleaning service company based in Brighton +50 miles surrounding areas, UK.
 
 ## 🌟 Features
 
@@ -103,9 +103,9 @@ The website is fully responsive and optimized for:
 ## 📞 Contact Information
 
 The website includes placeholder contact information:
-- **Phone**: 020 7946 0958
+- **Phone**: 07405748247
 - **Email**: info@lustrosolutions.co.uk
-- **Location**: London, UK
+- **Location**: Brighton +50 miles, UK
 
 ## 🎯 Key Features
 

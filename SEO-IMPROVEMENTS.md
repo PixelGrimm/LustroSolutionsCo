@@ -7,7 +7,7 @@
 - ✅ Service catalog with all cleaning services
 - ✅ Aggregate rating (4.9/5 with 500 reviews)
 - ✅ Opening hours (24/7 service)
-- ✅ Geographic location (London coordinates)
+- ✅ Geographic location (Brighton +50 miles coordinates)
 - ✅ FAQ schema markup for rich snippets
 - ✅ Review schema for customer testimonials
 
@@ -80,15 +80,15 @@
 1. **Blog Section**
    - Add a blog with articles like:
      - "How to Deep Clean Your Home: A Complete Guide"
-     - "Eco-Friendly Cleaning Tips for London Homes"
+     - "Eco-Friendly Cleaning Tips for Brighton +50 miles Homes"
      - "When to Hire Professional Cleaners vs DIY"
    - Target long-tail keywords
 
 2. **Service Area Pages**
    - Create dedicated pages for:
      - "Cleaning Services in [Borough Name]"
-     - "Deep Cleaning in North London"
-     - "Commercial Cleaning in Central London"
+     - "Deep Cleaning in Brighton +50 miles"
+     - "Commercial Cleaning in Brighton +50 miles"
 
 3. **Customer Testimonials**
    - Add more detailed reviews with photos
@@ -132,10 +132,10 @@
 
 1. **Track Keywords**
    - Monitor rankings for:
-     - "cleaning services London"
+     - "cleaning services Brighton +50 miles"
      - "deep cleaning near me"
-     - "eco-friendly cleaning London"
-     - "professional cleaners London"
+     - "eco-friendly cleaning Brighton +50 miles"
+     - "professional cleaners Brighton +50 miles"
 
 2. **Conversion Tracking**
    - Set up goals in Google Analytics

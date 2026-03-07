@@ -69,7 +69,7 @@ netlify deploy --prod
    - Before/After gallery
    - Google reviews carousel (4.9/5, 87 reviews)
    - Trust badges
-   - Areas we serve (40+ London boroughs)
+   - Areas we serve (40+ Brighton +50 miles surrounding areas)
    - Contact form
    - Exit-intent popup
    - WhatsApp floating button
@@ -93,7 +93,7 @@ netlify deploy --prod
 You need to create 7 more service pages using the same structure as `end-of-tenancy-cleaning-new/index.html`. Each should have:
 
 - **900-1400 words** of unique, SEO-optimized content
-- **Unique H1** with target keyword (e.g., "Deep Cleaning London")
+- **Unique H1** with target keyword (e.g., "Deep Cleaning Brighton +50 miles")
 - **Meta title/description** with exact target keyword
 - **Table of contents** with anchor links
 - **Pricing table** specific to that service
@@ -159,10 +159,10 @@ You need to create 7 more service pages using the same structure as `end-of-tena
 
 ## 📞 Contact Information (Already Integrated)
 
-- **Phone**: 020 3239 8059 (clickable tel: links)
+- **Phone**: 07405748247 (clickable tel: links)
 - **Email**: info@lustrosolutions.co.uk
 - **Discount Code**: FIRST20 (20% off first clean)
-- **WhatsApp**: +44 20 3239 8059
+- **WhatsApp**: 07405748247
 
 ## 🎯 Expected SEO Results
 

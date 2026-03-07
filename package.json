@@ -1,7 +1,7 @@
 {
   "name": "lustro-solutions-co",
   "version": "1.0.0",
-  "description": "Lustro Solutions Co. - Professional Cleaning Services London",
+  "description": "Lustro Solutions Co. - Professional Cleaning Services Brighton +50 miles",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"

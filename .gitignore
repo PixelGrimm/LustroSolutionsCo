@@ -1,1 +1,4 @@
 node_modules/
+
+# Old dark theme — must never be uploaded/overwritten as styles.css on the live site
+styles-legacy.css

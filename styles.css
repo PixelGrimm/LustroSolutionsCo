@@ -1,3 +1,4 @@
+/* Main Lustro homepage + service pages (light theme, Source Sans). ~40KB. Do not replace with styles-legacy.css on the server. */
 @import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap');
 
 :root {

@@ -5,7 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Thank You - Lustro Solutions Co</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-LXWS39M4C4"></script>
     <script>
@@ -18,8 +21,7 @@
         'page_location': window.location.href,
         'send_page_view': true
       });
-      
-      // Track conversion for Google Ads
+
       gtag('event', 'conversion', {
         'send_to': 'G-LXWS39M4C4',
         'event_category': 'quote_request',
@@ -27,139 +29,154 @@
         'value': 1
       });
     </script>
-    
+
     <style>
+        /* Aligned with main site (styles.css): light page, white card, red CTA */
+        :root {
+            --bg-page: #f5f5f5;
+            --card: #ffffff;
+            --border: #e0e0e0;
+            --charcoal: #1c1c1c;
+            --text-body: #4a4a4a;
+            --dyno-red: #e30613;
+            --dyno-red-hover: #c50510;
+            --success-bg: #ecfdf5;
+            --success-border: #a7f3d0;
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             margin: 0;
-            padding: 0;
-            background: #1a1a1a;
-            font-family: Arial, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
             min-height: 100vh;
-        }
-        
-        .container {
-            text-align: center;
-            background: #2a2a2a;
-            padding: 40px;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            max-width: 500px;
-            width: 90%;
-        }
-        
-        .logo {
-            color: #00d4aa;
-            font-size: 2rem;
-            margin-bottom: 30px;
-        }
-        
-        .popup {
-            background: linear-gradient(135deg, #10b981, #059669);
-            color: white;
-            padding: 40px;
-            border-radius: 20px;
-            margin: 20px 0;
-            position: relative;
-        }
-        
-        .popup h1 {
-            font-size: 2.5rem;
-            margin: 0 0 20px 0;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 15px;
+            padding: 24px;
+            background: var(--bg-page);
+            font-family: 'Source Sans 3', system-ui, -apple-system, sans-serif;
+            color: var(--charcoal);
         }
-        
-        .popup p {
-            font-size: 1.2rem;
-            margin: 0 0 30px 0;
-            line-height: 1.5;
+
+        .thank-card {
+            width: 100%;
+            max-width: 440px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 32px 28px 28px;
+            box-shadow: var(--shadow-md);
         }
-        
-        .continue-btn {
-            background: white;
-            color: #10b981;
+
+        .thank-brand {
+            margin: 0 0 20px;
+            text-align: center;
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--dyno-red);
+            letter-spacing: 0.02em;
+        }
+
+        .thank-success {
+            background: var(--success-bg);
+            color: var(--charcoal);
+            border: 1px solid var(--success-border);
+            border-radius: 8px;
+            padding: 32px 24px 28px;
+            text-align: center;
+        }
+
+        .thank-emoji {
+            display: block;
+            font-size: 2.75rem;
+            line-height: 1;
+            margin-bottom: 12px;
+        }
+
+        .thank-success h1 {
+            margin: 0 0 14px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1.25;
+            color: var(--charcoal);
+        }
+
+        .thank-success p {
+            margin: 0 0 24px;
+            font-size: 1rem;
+            line-height: 1.55;
+            color: var(--text-body);
+        }
+
+        .thank-btn {
+            display: inline-block;
+            padding: 14px 36px;
+            background: var(--dyno-red);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 1rem;
+            font-family: inherit;
+            text-decoration: none;
+            border-radius: 4px;
             border: none;
-            padding: 15px 40px;
-            border-radius: 50px;
-            font-size: 1.1rem;
-            font-weight: bold;
             cursor: pointer;
+            transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .thank-btn:hover {
+            background: var(--dyno-red-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(227, 6, 19, 0.35);
+        }
+
+        .thank-back {
+            display: block;
+            margin-top: 22px;
+            text-align: center;
+            color: var(--dyno-red);
+            font-weight: 600;
+            font-size: 0.9375rem;
             text-decoration: none;
-            display: inline-block;
-            transition: transform 0.3s;
         }
-        
-        .continue-btn:hover {
-            transform: translateY(-2px);
-        }
-        
-        .back-link {
-            color: #00d4aa;
-            text-decoration: none;
-            margin-top: 20px;
-            display: inline-block;
-        }
-        
-        .back-link:hover {
-            color: white;
-        }
-        
-        @media (max-width: 600px) {
-            .container {
-                padding: 20px;
-                margin: 20px;
-            }
-            
-            .popup h1 {
-                font-size: 2rem;
-            }
-            
-            .popup p {
-                font-size: 1.1rem;
-            }
+
+        .thank-back:hover {
+            color: var(--dyno-red-hover);
+            text-decoration: underline;
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="logo">
-            <i class="fas fa-sparkles"></i> Lustro Solutions Co
-        </div>
-        
-        <div class="popup">
-            <h1>🎉 Quote Request Sent!</h1>
+    <div class="thank-card">
+        <p class="thank-brand">Lustro Solutions Co.</p>
+
+        <div class="thank-success">
+            <span class="thank-emoji" aria-hidden="true">🎉</span>
+            <h1>Quote Request Sent!</h1>
             <p>Thank you! Your quote request has been sent successfully. We will contact you soon.</p>
-            <a href="https://lustrosolutions.co.uk" class="continue-btn">Continue</a>
+            <a href="/" class="thank-btn">Continue</a>
         </div>
-        
-        <a href="https://lustrosolutions.co.uk" class="back-link">← Back to Home</a>
+
+        <a href="/" class="thank-back">← Back to Home</a>
     </div>
 
     <script>
-        // Track page view
         gtag('event', 'page_view', {
             'page_title': 'Thank You - Quote Request Received',
             'page_location': window.location.href
         });
-        
-        // Track conversion
+
         gtag('event', 'purchase', {
             'transaction_id': 'quote_request_' + Date.now(),
             'value': 1,
             'currency': 'GBP'
         });
-        
-        // Auto-redirect after 10 seconds
+
         setTimeout(function() {
-            window.location.href = 'https://lustrosolutions.co.uk';
-        }, 10000);
-        
-        console.log('Thank you page loaded successfully');
+            window.location.href = '/';
+        }, 5000);
     </script>
 </body>
 </html>

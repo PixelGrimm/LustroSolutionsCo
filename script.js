@@ -208,79 +208,9 @@ function createJavaScriptAnimation(carousel) {
 // Initialize reviews carousel when page loads
 document.addEventListener('DOMContentLoaded', function() {
     initReviewsCarousel();
-    
-    // Fix dropdown styling across all platforms
-    fixDropdownStyling();
 });
 
-// Fix dropdown styling for cross-platform compatibility
-function fixDropdownStyling() {
-    const selects = document.querySelectorAll('select');
-    
-    selects.forEach(select => {
-        // Force dark theme on all platforms with maximum priority
-        select.setAttribute('style', `
-            background-color: #1a1a1a !important;
-            color: #ffffff !important;
-            border-color: rgba(255, 255, 255, 0.2) !important;
-            -webkit-appearance: none !important;
-            -moz-appearance: none !important;
-            appearance: none !important;
-        `);
-        
-        // Add event listeners for better cross-platform support
-        select.addEventListener('focus', function() {
-            this.setAttribute('style', `
-                background-color: rgba(255, 255, 255, 0.1) !important;
-                border-color: #00d4aa !important;
-                color: #ffffff !important;
-            `);
-        });
-        
-        select.addEventListener('blur', function() {
-            this.setAttribute('style', `
-                background-color: #1a1a1a !important;
-                border-color: rgba(255, 255, 255, 0.2) !important;
-                color: #ffffff !important;
-            `);
-        });
-        
-        // Force option styling with maximum priority
-        const options = select.querySelectorAll('option');
-        options.forEach(option => {
-            option.setAttribute('style', `
-                background-color: #1a1a1a !important;
-                color: #ffffff !important;
-                padding: 12px 15px !important;
-            `);
-        });
-        
-        // Additional Mac/Safari specific fix
-        if (navigator.userAgent.includes('Mac') || navigator.userAgent.includes('Safari')) {
-            select.style.webkitAppearance = 'none';
-            select.style.appearance = 'none';
-        }
-        
-        // Mobile specific fix
-        if (/Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
-            select.style.fontSize = '16px';
-            select.style.webkitAppearance = 'none';
-        }
-    });
-    
-    // Dropdown styling fixed for cross-platform compatibility
-    
-    // Re-apply styling after a delay to ensure it sticks
-    setTimeout(() => {
-        selects.forEach(select => {
-            select.style.backgroundColor = '#1a1a1a';
-            select.style.color = '#ffffff';
-        });
-    }, 1000);
-}
-
-// Debug: Log when script loads
-        console.log('Script loaded - version 4.5 - Fixed Service Names in Emails');
+console.log('Script loaded - version 4.5 - Fixed Service Names in Emails');
 
 // Image Modal Functions
 function openImageModal(imageSrc, title) {
@@ -364,15 +294,16 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     });
 });
 
-// Navbar scroll effect
+// Navbar scroll effect (light header — matches Window Cleaning style)
 window.addEventListener('scroll', function() {
-    const navbar = document.querySelector('.navbar');
-    if (window.scrollY > 100) {
-        navbar.style.background = 'rgba(10, 10, 10, 0.98)';
-        navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.3)';
+    const navbar = document.querySelector('header.navbar');
+    if (!navbar) return;
+    if (window.scrollY > 48) {
+        navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+        navbar.style.boxShadow = '0 1px 12px rgba(0, 0, 0, 0.08)';
     } else {
-        navbar.style.background = 'rgba(10, 10, 10, 0.95)';
-        navbar.style.boxShadow = 'none';
+        navbar.style.background = '';
+        navbar.style.boxShadow = '';
     }
 });
 
@@ -401,6 +332,22 @@ document.addEventListener('DOMContentLoaded', function() {
         observer.observe(el);
     });
     
+    const bookForm = document.getElementById('bookForm');
+    const setBookFormNextUrl = () => {
+        const nextField = document.getElementById('bookFormNext');
+        if (!nextField) return;
+        try {
+            // FormSubmit requires a full absolute URL for _next; empty = their default page
+            nextField.value = new URL('/thank-you.html', window.location.origin).href;
+        } catch (e) {
+            /* keep HTML fallback */
+        }
+    };
+    if (bookForm) {
+        setBookFormNextUrl();
+        bookForm.addEventListener('submit', setBookFormNextUrl);
+    }
+
     // Add event listeners for quote buttons
     const quoteButtons = document.querySelectorAll('.quote-btn, .quote-btn-large, .cta-button');
     quoteButtons.forEach(button => {
@@ -408,6 +355,18 @@ document.addEventListener('DOMContentLoaded', function() {
             e.preventDefault();
             openQuoteModal();
         });
+    });
+
+    document.querySelectorAll('.fade-up:not(.visible)').forEach((el) => {
+        const fadeObs = new IntersectionObserver((entries, obs) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+        fadeObs.observe(el);
     });
     
     // Set minimum date for date picker to today
@@ -464,7 +423,7 @@ document.addEventListener('DOMContentLoaded', function() {
             submitBtn.disabled = true;
             
             // Send data to PHP backend
-            fetch('send-quote.php', {
+            fetch('/send-quote.php', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -649,53 +608,45 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 
-// Mobile menu toggle
-const hamburger = document.querySelector('.hamburger');
-const navMenu = document.querySelector('.nav-menu');
+// Mobile menu (Window Cleaning–style header)
+(function initNavToggle() {
+    const navToggle = document.querySelector('.nav-toggle');
+    const navInner = document.getElementById('navMenu');
+    if (!navToggle || !navInner) return;
 
-if (hamburger && navMenu) {
-    hamburger.addEventListener('click', function(e) {
+    const setOpen = (open) => {
+        navInner.classList.toggle('is-open', open);
+        navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        const icon = navToggle.querySelector('i');
+        if (icon) {
+            icon.classList.toggle('fa-bars', !open);
+            icon.classList.toggle('fa-xmark', open);
+        }
+        document.body.style.overflow = open ? 'hidden' : '';
+    };
+
+    navToggle.addEventListener('click', (e) => {
         e.stopPropagation();
-        hamburger.classList.toggle('active');
-        navMenu.classList.toggle('active');
-        
-        // Prevent body scroll when menu is open
-        if (navMenu.classList.contains('active')) {
-            document.body.style.overflow = 'hidden';
-        } else {
-            document.body.style.overflow = '';
+        setOpen(!navInner.classList.contains('is-open'));
+    });
+
+    navInner.querySelectorAll('a, button').forEach((link) => {
+        link.addEventListener('click', () => setOpen(false));
+    });
+
+    document.addEventListener('click', (e) => {
+        if (navInner.classList.contains('is-open') &&
+            !navInner.contains(e.target) &&
+            !navToggle.contains(e.target)) {
+            setOpen(false);
         }
     });
-    
-    // Close mobile menu when clicking on a link or button
-    document.querySelectorAll('.nav-menu a, .nav-menu button').forEach(item => {
-        item.addEventListener('click', () => {
-            hamburger.classList.remove('active');
-            navMenu.classList.remove('active');
-            document.body.style.overflow = '';
-        });
+
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 768) setOpen(false);
     });
-    
-    // Close mobile menu when clicking outside
-    document.addEventListener('click', function(e) {
-        if (navMenu.classList.contains('active') && 
-            !navMenu.contains(e.target) && 
-            !hamburger.contains(e.target)) {
-            hamburger.classList.remove('active');
-            navMenu.classList.remove('active');
-            document.body.style.overflow = '';
-        }
-    });
-    
-    // Close mobile menu on window resize (if resized to desktop)
-    window.addEventListener('resize', function() {
-        if (window.innerWidth > 768) {
-            hamburger.classList.remove('active');
-            navMenu.classList.remove('active');
-            document.body.style.overflow = '';
-        }
-    });
-}
+})();
 
 // Add loading animation
 window.addEventListener('load', function() {

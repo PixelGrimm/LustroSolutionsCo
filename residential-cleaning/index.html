@@ -32,32 +32,43 @@
     </script>
     
     <link rel="stylesheet" href="../styles.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <img src="../logo.png" alt="Lustro Solutions Co." class="logo-img">
-                <span>Lustro Solutions Co.</span>
-            </div>
-            <ul class="nav-menu">
-                <li><a href="../index.html">Home</a></li>
-                <li><a href="../index.html#services">Services</a></li>
-                <li><a href="../index.html#gallery">Gallery</a></li>
-                <li><a href="../index.html#about">About</a></li>
-                <li><a href="../index.html#contact">Contact</a></li>
-                <li><button class="quote-btn">Get Free Quote</button></li>
-            </ul>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
+    <div class="top-bar">
+        <div class="container">
+            <span>Professional cleaning — Brighton +50 miles surrounding areas · 20% off first clean (code FIRST20)</span>
+            <a href="tel:07405748247">07405 748 247</a>
+        </div>
+    </div>
+
+    <header class="navbar" id="top">
+        <div class="container">
+            <a href="../index.html" class="logo" aria-label="Lustro Solutions Co., home">
+                <img src="../logo.png" alt="">
+                <span class="logo-text">Lustro Solutions Co.</span>
+            </a>
+            <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div class="nav-inner" id="navMenu">
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#services">Services</a></li>
+                    <li><a href="../index.html#gallery">Gallery</a></li>
+                    <li><a href="../index.html#about">About</a></li>
+                    <li><a href="../cleaning-tips/">Cleaning Tips</a></li>
+                    <li><a href="../index.html#reviews">Reviews</a></li>
+                    <li><a href="../index.html#faq">FAQs</a></li>
+                    <li><a href="../index.html#contact">Contact</a></li>
+                </ul>
+                <div class="nav-cta">
+                    <a href="tel:07405748247" class="nav-phone">07405 748 247</a>
+                    <button type="button" class="btn btn-primary btn-nav quote-btn">Free quote</button>
+                </div>
             </div>
         </div>
-    </nav>
+    </header>
 
     <!-- Services Section -->
     <section class="services">
@@ -176,7 +187,7 @@
                         </div>
                     </div>
                     
-                    <button class="cta-button">
+                    <button type="button" class="btn btn-primary quote-btn">
                         <i class="fas fa-envelope"></i>
                         Get Your Free Quote
                     </button>
@@ -191,7 +202,7 @@
             <div class="footer-content">
                 <div class="footer-section">
                     <div class="footer-logo">
-                        <img src="../logo.png" alt="Lustro Solutions Co." class="footer-logo-img">
+                        <img src="../logo.png" alt="" class="footer-logo-img">
                         <span>Lustro Solutions Co.</span>
                     </div>
                     <p>Professional cleaning services across Brighton +50 miles surrounding areas.</p>

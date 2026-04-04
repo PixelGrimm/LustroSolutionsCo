@@ -172,73 +172,138 @@
     </script>
     
     <link rel="stylesheet" href="styles.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <img src="logo.png" alt="Lustro Solutions Co." class="logo-img">
-                <span>Lustro Solutions Co.</span>
-            </div>
-            <ul class="nav-menu">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#services">Services</a></li>
-                <li><a href="#gallery">Gallery</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="cleaning-tips/">Cleaning Tips</a></li>
-                <li><a href="#faq">FAQ</a></li>
-                <li><a href="#contact">Contact</a></li>
-                <li><button class="quote-btn">Get Free Quote</button></li>
-            </ul>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
+    <div class="top-bar">
+        <div class="container">
+            <span>Professional cleaning — Brighton +50 miles surrounding areas · 20% off first clean (code FIRST20)</span>
+            <a href="tel:07405748247">07405 748 247</a>
+        </div>
+    </div>
+
+    <header class="navbar" id="top">
+        <div class="container">
+            <a href="#home" class="logo" aria-label="Lustro Solutions Co., home">
+                <img src="logo.png" alt="">
+                <span class="logo-text">Lustro Solutions Co.</span>
+            </a>
+            <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div class="nav-inner" id="navMenu">
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="cleaning-tips/">Cleaning Tips</a></li>
+                    <li><a href="#reviews">Reviews</a></li>
+                    <li><a href="#faq">FAQs</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="nav-cta">
+                    <a href="tel:07405748247" class="nav-phone">07405 748 247</a>
+                    <button type="button" class="btn btn-primary btn-nav quote-btn">Free quote</button>
+                </div>
             </div>
         </div>
-    </nav>
+    </header>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-container">
-            <div class="hero-content">
-                <h1 class="hero-title">
-                    Turn your space into a
-                    <span class="highlight">clean story.</span>
-                </h1>
-                <p class="hero-description">
-                    More than just cleaning—Lustro Solutions Co. is your trusted partner for pristine spaces across Brighton +50 miles surrounding areas. Professional, reliable, and eco-friendly cleaning services that transform your environment.
-                </p>
-                <div class="hero-offer">
-                    <span class="offer-tag">🔥 Limited Time: 20% Off First Clean</span>
-                    <span class="offer-code">Use code: FIRST20</span>
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content fade-up visible">
+                    <h1>Your trusted cleaning partner across Brighton +50 miles</h1>
+                    <p class="hero-lead">Residential, commercial, carpet, window, specialist cleaning and more. Eco-friendly products, fully insured teams, and clear pricing before we start.</p>
+                    <ul class="hero-points">
+                        <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> 20% off your first clean — use code <strong>FIRST20</strong></li>
+                        <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Honest quotes — no hidden extras</li>
+                        <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Same-day options &amp; flexible scheduling</li>
+                    </ul>
+                    <div class="hero-actions">
+                        <a href="tel:07405748247" class="btn btn-primary">Call to book</a>
+                        <button type="button" class="btn btn-outline cta-button quote-btn">Get your free quote</button>
+                    </div>
+                    <p class="lustro-hero-note">Prefer to talk through everything? <a href="#contact">Contact us</a> or use the form →</p>
+                    <figure class="hero-van">
+                        <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=1200&q=80" alt="Professional cleaning service" width="1200" height="800" decoding="async" fetchpriority="high">
+                    </figure>
                 </div>
-                <button class="cta-button">
-                    <i class="fas fa-rocket"></i>
-                    Get Your Free Quote - Save 20%
-                </button>
-            </div>
-            <div class="hero-image">
-                <div class="floating-card">
-                    <i class="fas fa-star"></i>
-                    <span>4.9/5 Rating</span>
-                </div>
-                <div class="floating-card">
-                    <i class="fas fa-clock"></i>
-                    <span>24/7 Service</span>
+                <div class="book-card fade-up visible">
+                    <h2>Book today</h2>
+                    <p>Tell us what you need — we’ll confirm availability and price.</p>
+                    <form class="book-form" id="bookForm" action="https://formsubmit.co/info@lustrosolutions.co.uk" method="POST">
+                        <input type="hidden" name="_subject" value="New quote request — Lustro Book Today form (main site)">
+                        <input type="hidden" name="_template" value="table">
+                        <input type="hidden" name="_captcha" value="false">
+                        <input type="hidden" name="_next" id="bookFormNext" value="https://lustrosolutions.co.uk/thank-you.html">
+                        <div class="field">
+                            <label for="book-phone">Phone number <span class="label-req">(required — we’ll call you back)</span></label>
+                            <input type="tel" id="book-phone" name="phone" placeholder="e.g. 07405 748 247" autocomplete="tel" required inputmode="tel">
+                        </div>
+                        <div class="field">
+                            <label for="book-email">Email <span class="label-opt">(optional)</span></label>
+                            <input type="email" id="book-email" name="email" placeholder="you@example.com" autocomplete="email">
+                        </div>
+                        <div class="field">
+                            <label for="book-property">Property</label>
+                            <select id="book-property" name="property" required>
+                                <option value="">Select…</option>
+                                <option value="residential">Residential</option>
+                                <option value="commercial">Commercial</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="book-service">Service</label>
+                            <select id="book-service" name="service" required>
+                                <option value="">What do you need?</option>
+                                <option value="Residential cleaning">Residential cleaning</option>
+                                <option value="Office / commercial cleaning">Office / commercial cleaning</option>
+                                <option value="Deep cleaning">Deep cleaning</option>
+                                <option value="Carpet / upholstery">Carpet / upholstery</option>
+                                <option value="Window cleaning">Window cleaning</option>
+                                <option value="Bin cleaning">Bin cleaning</option>
+                                <option value="After fire / specialist">After fire / specialist</option>
+                                <option value="Rubbish collection">Rubbish collection</option>
+                                <option value="Multiple / not sure">Multiple / not sure</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="book-postcode">Area / postcode</label>
+                            <input type="text" id="book-postcode" name="area" placeholder="e.g. BN1 or your town" autocomplete="postal-code">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Get your free quote</button>
+                        <p class="book-form-footnote">Need more detail? <button type="button" class="book-form-link quote-btn">Open full quote form</button></p>
+                    </form>
                 </div>
             </div>
         </div>
     </section>
 
+    <div class="trust-strip">
+        <div class="container">
+            <div class="trust-item">
+                <i class="fa-solid fa-star" aria-hidden="true"></i>
+                <span>4.9/5 from hundreds of reviews</span>
+            </div>
+            <div class="trust-item">
+                <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                <span>Fully insured &amp; vetted teams</span>
+            </div>
+            <div class="trust-item">
+                <i class="fa-solid fa-leaf" aria-hidden="true"></i>
+                <span>Eco-friendly cleaning options</span>
+            </div>
+        </div>
+    </div>
+
     <!-- Services Section -->
     <section id="services" class="services">
         <div class="container">
-            <h2 class="section-title">Our Services</h2>
-            <p class="section-subtitle">Comprehensive cleaning solutions for every need</p>
+            <p class="section-eyebrow fade-up">Our services</p>
+            <h2 class="section-title fade-up">Cleaning for homes &amp; businesses</h2>
+            <p class="section-subtitle fade-up">Comprehensive solutions across Brighton +50 miles — tap a service to learn more.</p>
             <div class="services-grid">
                 <div class="service-card" data-aos="fade-up" onclick="event.stopPropagation(); window.location.href='residential-cleaning/'">
                     <div class="service-icon">
@@ -316,11 +381,39 @@
         </div>
     </section>
 
+    <section class="value-band" aria-label="Why choose Lustro">
+        <div class="container">
+            <div class="value-grid">
+                <div class="value-item fade-up">
+                    <i class="fa-solid fa-file-invoice-dollar" aria-hidden="true"></i>
+                    <h3>Clear pricing</h3>
+                    <p>We agree scope and price upfront — no surprise charges on the day.</p>
+                </div>
+                <div class="value-item fade-up">
+                    <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
+                    <h3>Flexible scheduling</h3>
+                    <p>One-off deep cleans or regular visits — we work around you.</p>
+                </div>
+                <div class="value-item fade-up">
+                    <i class="fa-solid fa-seedling" aria-hidden="true"></i>
+                    <h3>Eco-conscious</h3>
+                    <p>Non-toxic, biodegradable products wherever possible.</p>
+                </div>
+                <div class="value-item fade-up">
+                    <i class="fa-solid fa-headset" aria-hidden="true"></i>
+                    <h3>Responsive support</h3>
+                    <p>Friendly team on the phone — questions answered quickly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Gallery Section -->
     <section id="gallery" class="gallery">
         <div class="container">
-            <h2 class="section-title">Before & After Results</h2>
-            <p class="section-subtitle">See the transformation with our professional cleaning services</p>
+            <p class="section-eyebrow fade-up">Results</p>
+            <h2 class="section-title fade-up">Before &amp; after</h2>
+            <p class="section-subtitle fade-up">See the transformation with our professional cleaning services</p>
             <div class="gallery-grid">
                 <!-- Individual Images -->
                 <div class="gallery-item" data-aos="fade-up">
@@ -369,9 +462,18 @@
     </section>
 
     <!-- Customer Reviews Section -->
-    <section id="reviews" class="section">
+    <section id="reviews" class="section lustro-reviews">
         <div class="container">
-            <h2 class="section-title">What Our Customers Say</h2>
+            <div class="reviews-section-head fade-up visible">
+                <p class="section-eyebrow">Reviews</p>
+                <h2 class="section-title">What our customers say</h2>
+                <p class="section-subtitle">Feedback from clients across Brighton +50 miles.</p>
+                <div class="reviews-rating-badge" aria-label="4.9 out of 5 stars from customer reviews">
+                    <span class="reviews-rating-score">4.9</span>
+                    <span class="reviews-rating-stars" aria-hidden="true">★★★★★</span>
+                    <span class="reviews-rating-meta">Highly rated by local customers</span>
+                </div>
+            </div>
             <!-- Reviews Schema Markup -->
             <script type="application/ld+json">
             {
@@ -430,79 +532,117 @@
               ]
             }
             </script>
-            <div class="reviews-container">
-                <div class="reviews-carousel" id="reviewsCarousel">
-                    <div class="review-item">
-                        <div class="review-content">
-                            <div class="stars">★★★★★</div>
-                            <p>"Absolutely outstanding service! The team transformed our filthy office into a spotless workspace. Professional, punctual, and thorough. Highly recommend!"</p>
-                            <div class="reviewer">- Sarah Mitchell, Office Manager</div>
-                        </div>
+            <div class="reviews-grid">
+                <blockquote class="review-card fade-up">
+                    <i class="fa-solid fa-quote-left review-card-icon" aria-hidden="true"></i>
+                    <div class="review-card-stars" aria-label="5 out of 5 stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                     </div>
-                    <div class="review-item">
-                        <div class="review-content">
-                            <div class="stars">★★★★★</div>
-                            <p>"After a kitchen fire, I was devastated. Lustro Solutions not only cleaned up the mess but restored my home to better than before. Incredible attention to detail."</p>
-                            <div class="reviewer">- James Thompson, Homeowner</div>
-                        </div>
+                    <p>Absolutely outstanding service! The team transformed our filthy office into a spotless workspace. Professional, punctual, and thorough. Highly recommend!</p>
+                    <footer class="review-card-author">
+                        <strong>Sarah Mitchell</strong>
+                        <span>Office Manager</span>
+                    </footer>
+                </blockquote>
+                <blockquote class="review-card fade-up">
+                    <i class="fa-solid fa-quote-left review-card-icon" aria-hidden="true"></i>
+                    <div class="review-card-stars" aria-label="5 out of 5 stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                     </div>
-                    <div class="review-item">
-                        <div class="review-content">
-                            <div class="stars">★★★★★</div>
-                            <p>"Regular weekly cleaning for 2 years now. Never missed a visit, always on time, and my carpets look brand new. Worth every penny!"</p>
-                            <div class="reviewer">- Emma Rodriguez, Busy Mum</div>
-                        </div>
+                    <p>After a kitchen fire, I was devastated. Lustro Solutions not only cleaned up the mess but restored my home to better than before. Incredible attention to detail.</p>
+                    <footer class="review-card-author">
+                        <strong>James Thompson</strong>
+                        <span>Homeowner</span>
+                    </footer>
+                </blockquote>
+                <blockquote class="review-card fade-up">
+                    <i class="fa-solid fa-quote-left review-card-icon" aria-hidden="true"></i>
+                    <div class="review-card-stars" aria-label="5 out of 5 stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                     </div>
-                    <div class="review-item">
-                        <div class="review-content">
-                            <div class="stars">★★★★★</div>
-                            <p>"The deep cleaning service exceeded my expectations. They even cleaned behind the fridge and oven! My flat has never been this clean. Amazing team!"</p>
-                            <div class="reviewer">- David Chen, Flat Owner</div>
-                        </div>
+                    <p>Regular weekly cleaning for 2 years now. Never missed a visit, always on time, and my carpets look brand new. Worth every penny!</p>
+                    <footer class="review-card-author">
+                        <strong>Emma Rodriguez</strong>
+                        <span>Busy Mum</span>
+                    </footer>
+                </blockquote>
+                <blockquote class="review-card fade-up">
+                    <i class="fa-solid fa-quote-left review-card-icon" aria-hidden="true"></i>
+                    <div class="review-card-stars" aria-label="5 out of 5 stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                     </div>
-                    <div class="review-item">
-                        <div class="review-content">
-                            <div class="stars">★★★★★</div>
-                            <p>"Professional carpet cleaning that removed years of stains. The team was courteous and left no mess behind. Will definitely use again!"</p>
-                            <div class="reviewer">- Lisa Park, Property Investor</div>
-                        </div>
+                    <p>The deep cleaning service exceeded my expectations. They even cleaned behind the fridge and oven! My flat has never been this clean. Amazing team!</p>
+                    <footer class="review-card-author">
+                        <strong>David Chen</strong>
+                        <span>Flat Owner</span>
+                    </footer>
+                </blockquote>
+                <blockquote class="review-card fade-up">
+                    <i class="fa-solid fa-quote-left review-card-icon" aria-hidden="true"></i>
+                    <div class="review-card-stars" aria-label="5 out of 5 stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                     </div>
-                    <div class="review-item">
-                        <div class="review-content">
-                            <div class="stars">★★★★★</div>
-                            <p>"Emergency cleaning after a flood. They came within hours and worked through the night. Saved my business from closure. Heroes!"</p>
-                            <div class="reviewer">- Michael O'Connor, Shop Owner</div>
-                        </div>
+                    <p>Professional carpet cleaning that removed years of stains. The team was courteous and left no mess behind. Will definitely use again!</p>
+                    <footer class="review-card-author">
+                        <strong>Lisa Park</strong>
+                        <span>Property Investor</span>
+                    </footer>
+                </blockquote>
+                <blockquote class="review-card fade-up">
+                    <i class="fa-solid fa-quote-left review-card-icon" aria-hidden="true"></i>
+                    <div class="review-card-stars" aria-label="5 out of 5 stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                     </div>
-                    <div class="review-item">
-                        <div class="review-content">
-                            <div class="stars">★★★★★</div>
-                            <p>"Window cleaning service is top-notch. My Victorian house windows now sparkle like new. The team is careful and professional."</p>
-                            <div class="reviewer">- Amanda Foster, Heritage Home Owner</div>
-                        </div>
+                    <p>Emergency cleaning after a flood. They came within hours and worked through the night. Saved my business from closure. Heroes!</p>
+                    <footer class="review-card-author">
+                        <strong>Michael O'Connor</strong>
+                        <span>Shop Owner</span>
+                    </footer>
+                </blockquote>
+                <blockquote class="review-card fade-up">
+                    <i class="fa-solid fa-quote-left review-card-icon" aria-hidden="true"></i>
+                    <div class="review-card-stars" aria-label="5 out of 5 stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                     </div>
-                    <div class="review-item">
-                        <div class="review-content">
-                            <div class="stars">★★★★★</div>
-                            <p>"After-party cleanup that was beyond my wildest dreams. They handled everything from carpet stains to kitchen disasters. Lifesavers!"</p>
-                            <div class="reviewer">- Tom Williams, Event Organiser</div>
-                        </div>
+                    <p>Window cleaning service is top-notch. My Victorian house windows now sparkle like new. The team is careful and professional.</p>
+                    <footer class="review-card-author">
+                        <strong>Amanda Foster</strong>
+                        <span>Heritage Home Owner</span>
+                    </footer>
+                </blockquote>
+                <blockquote class="review-card fade-up">
+                    <i class="fa-solid fa-quote-left review-card-icon" aria-hidden="true"></i>
+                    <div class="review-card-stars" aria-label="5 out of 5 stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                     </div>
-                    <div class="review-item">
-                        <div class="review-content">
-                            <div class="stars">★★★★★</div>
-                            <p>"Consistent quality week after week. My elderly mother loves how gentle they are with her delicate furniture. Trustworthy and caring."</p>
-                            <div class="reviewer">- Rachel Green, Daughter</div>
-                        </div>
+                    <p>After-party cleanup that was beyond my wildest dreams. They handled everything from carpet stains to kitchen disasters. Lifesavers!</p>
+                    <footer class="review-card-author">
+                        <strong>Tom Williams</strong>
+                        <span>Event Organiser</span>
+                    </footer>
+                </blockquote>
+                <blockquote class="review-card fade-up">
+                    <i class="fa-solid fa-quote-left review-card-icon" aria-hidden="true"></i>
+                    <div class="review-card-stars" aria-label="5 out of 5 stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                     </div>
-                    <div class="review-item">
-                        <div class="review-content">
-                            <div class="stars">★★★★★</div>
-                            <p>"Bin cleaning service is revolutionary! My bins smell fresh for weeks. The team is always friendly and does a thorough job."</p>
-                            <div class="reviewer">- Kevin Patel, Restaurant Owner</div>
-                        </div>
+                    <p>Consistent quality week after week. My elderly mother loves how gentle they are with her delicate furniture. Trustworthy and caring.</p>
+                    <footer class="review-card-author">
+                        <strong>Rachel Green</strong>
+                        <span>Daughter</span>
+                    </footer>
+                </blockquote>
+                <blockquote class="review-card fade-up">
+                    <i class="fa-solid fa-quote-left review-card-icon" aria-hidden="true"></i>
+                    <div class="review-card-stars" aria-label="5 out of 5 stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                     </div>
-                </div>
+                    <p>Bin cleaning service is revolutionary! My bins smell fresh for weeks. The team is always friendly and does a thorough job.</p>
+                    <footer class="review-card-author">
+                        <strong>Kevin Patel</strong>
+                        <span>Restaurant Owner</span>
+                    </footer>
+                </blockquote>
             </div>
         </div>
     </section>
@@ -510,9 +650,10 @@
     <!-- About Section -->
     <section id="about" class="about">
         <div class="container">
+            <p class="section-eyebrow fade-up">About us</p>
             <div class="about-content">
                 <div class="about-text" data-aos="fade-right">
-                    <h2>Why Choose Lustro Solutions Co.?</h2>
+                    <h2>Why choose Lustro Solutions Co.?</h2>
                     <h3 class="about-subtitle">Our Story</h3>
                     <p>Founded with a passion for transforming spaces and a commitment to environmental responsibility, Lustro Solutions Co. began as a small family business in Brighton +50 miles surrounding areas. What started as a local cleaning service has grown into one of Brighton's most trusted cleaning companies, serving hundreds of satisfied customers across the capital and surrounding areas.</p>
                     <p>Our founder, driven by the belief that everyone deserves a clean, healthy living and working environment, built Lustro Solutions on three core principles: exceptional quality, eco-friendly practices, and genuine care for our customers. We understand that your home or office is more than just a space—it's where memories are made, businesses thrive, and lives unfold.</p>
@@ -568,11 +709,28 @@
         </div>
     </section>
 
+    <section class="cta-banner" aria-label="Book your clean">
+        <div class="container">
+            <h2 class="fade-up visible">Ready for a cleaner space?</h2>
+            <p class="fade-up visible">Book a visit at a time that suits you — new customers save 20% with code FIRST20.</p>
+            <button type="button" class="btn btn-primary btn-lg fade-up visible quote-btn">Request a quote</button>
+        </div>
+    </section>
+
+    <section class="phone-cta" aria-labelledby="phone-cta-heading">
+        <div class="container">
+            <h2 id="phone-cta-heading">Want to talk to someone?</h2>
+            <p>Call us for a free, no-obligation chat about your cleaning needs.</p>
+            <a href="tel:07405748247" class="tel">07405 748 247</a>
+        </div>
+    </section>
+
     <!-- FAQ Section -->
     <section id="faq" class="faq">
         <div class="container">
-            <h2 class="section-title">Frequently Asked Questions</h2>
-            <p class="section-subtitle">Everything you need to know about our cleaning services</p>
+            <p class="section-eyebrow fade-up">FAQs</p>
+            <h2 class="section-title fade-up">Frequently asked questions</h2>
+            <p class="section-subtitle fade-up">Everything you need to know about our cleaning services</p>
             <div class="faq-container">
                 <div class="faq-item">
                     <button class="faq-question" onclick="toggleFaq(this)">
@@ -580,7 +738,7 @@
                         <i class="fas fa-chevron-down"></i>
                     </button>
                     <div class="faq-answer">
-                        <p>We provide professional cleaning services across all of Brighton +50 miles surrounding areas including Brighton +50 miles, Brighton and within 50 miles, and nearby boroughs. Contact us to confirm service availability in your specific area.</p>
+                        <p>We serve Brighton and surrounding areas within approximately 50 miles, including nearby towns. Contact us with your postcode to confirm we can reach you.</p>
                     </div>
                 </div>
                 <div class="faq-item">
@@ -661,7 +819,7 @@
           "name": "What areas do you serve?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We provide professional cleaning services across all of Brighton +50 miles surrounding areas including Brighton +50 miles, Brighton and within 50 miles, and nearby boroughs. Contact us to confirm service availability in your specific area."
+            "text": "We serve Brighton and surrounding areas within approximately 50 miles, including nearby towns. Contact us with your postcode to confirm we can reach you."
           }
         },
         {
@@ -725,9 +883,9 @@
     </script>
 
     <!-- Contact Section -->
-    <section id="contact" class="contact">
+    <section id="contact" class="contact lustro-contact">
         <div class="container">
-            <h2 class="section-title">Get In Touch</h2>
+            <h2 class="section-title">Get in touch</h2>
             <div class="contact-content">
                 <div class="contact-info" data-aos="fade-right">
                     <h3>Ready to transform your space?</h3>
@@ -763,7 +921,7 @@
             <div class="footer-content">
                 <div class="footer-section">
                     <div class="footer-logo">
-                        <img src="logo.png" alt="Lustro Solutions Co." class="footer-logo-img">
+                        <img src="logo.png" alt="" class="footer-logo-img">
                         <span>Lustro Solutions Co.</span>
                     </div>
                     <p>Professional cleaning services across Brighton +50 miles surrounding areas.</p>

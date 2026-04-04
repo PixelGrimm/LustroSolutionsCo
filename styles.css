@@ -162,8 +162,12 @@ img {
 .logo img {
     height: 64px;
     width: auto;
+    max-width: min(220px, 42vw);
     border-radius: 4px;
     flex-shrink: 0;
+    opacity: 1;
+    filter: none;
+    object-fit: contain;
 }
 
 .logo-text {
@@ -346,7 +350,7 @@ img {
     color-scheme: light;
 }
 
-/* Match WindowCleaning book today: same field treatment for inputs and selects (no JS inline overrides). */
+/* Book today: inputs + selects — force light styling (Safari/dark-mode can ignore weak rules; old cached JS used inline dark styles). */
 .book-form select,
 .book-form input {
     width: 100%;
@@ -355,15 +359,40 @@ img {
     border-radius: var(--radius);
     font-family: var(--font);
     font-size: 1rem;
-    background: var(--bg-white);
-    color: var(--charcoal);
+    background-color: #ffffff !important;
+    color: #1c1c1c !important;
+}
+
+.book-form input::placeholder {
+    color: #6b6b6b;
+    opacity: 1;
 }
 
 .book-form select {
     cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%231c1c1c' d='M1.41 0 6 4.58 10.59 0 12 1.41l-6 6-6-6z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 40px;
 }
 
+.book-form select:hover,
 .book-form select:focus,
+.book-form select:focus-visible,
+.book-form select:active {
+    background-color: #ffffff !important;
+    color: #1c1c1c !important;
+    outline: 2px solid var(--dyno-red);
+    outline-offset: 1px;
+}
+
+.book-form select option {
+    background-color: #ffffff !important;
+    color: #1c1c1c !important;
+}
+
 .book-form input:focus {
     outline: 2px solid var(--dyno-red);
     outline-offset: 1px;
@@ -1113,7 +1142,8 @@ img {
     }
 
     .logo img {
-        height: 64px;
+        height: 56px;
+        max-width: min(200px, 50vw);
     }
 
     .nav-inner {

@@ -348,6 +348,11 @@ document.addEventListener('DOMContentLoaded', function() {
         bookForm.addEventListener('submit', setBookFormNextUrl);
     }
 
+    /* Strip legacy inline styles if an old cached script.js had forced dark <select> styling */
+    document.querySelectorAll('#book-property, #book-service').forEach((el) => {
+        el.removeAttribute('style');
+    });
+
     // Add event listeners for quote buttons
     const quoteButtons = document.querySelectorAll('.quote-btn, .quote-btn-large, .cta-button');
     quoteButtons.forEach(button => {

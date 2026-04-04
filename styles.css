@@ -1046,8 +1046,15 @@ img {
 }
 
 .footer-brand .logo img {
-    height: 72px;
-    filter: brightness(0) invert(1);
+    height: 56px;
+    width: auto;
+    max-width: 220px;
+    object-fit: contain;
+    filter: none;
+    background: #ffffff;
+    padding: 8px 12px;
+    border-radius: var(--radius);
+    box-sizing: content-box;
 }
 
 .footer h4 {
@@ -1662,10 +1669,16 @@ button.faq-question {
 }
 
 .footer-logo-img {
-    height: 56px;
+    height: 48px;
     width: auto;
-    border-radius: 4px;
-    filter: brightness(0) invert(1);
+    max-width: min(200px, 50vw);
+    object-fit: contain;
+    display: block;
+    filter: none;
+    background: #ffffff;
+    padding: 8px 12px;
+    border-radius: var(--radius);
+    box-sizing: content-box;
 }
 
 .footer-section h4 {

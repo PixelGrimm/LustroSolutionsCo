@@ -1860,55 +1860,6 @@ button.faq-question {
     z-index: 10001 !important;
 }
 
-.urgency-banner {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 9998;
-    background: var(--charcoal);
-    color: #fff;
-    padding: 12px 16px;
-    border-top: 3px solid var(--dyno-red);
-}
-
-.urgency-content {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    font-size: 0.875rem;
-}
-
-.urgency-close {
-    background: none;
-    border: none;
-    color: #fff;
-    font-size: 1.25rem;
-    cursor: pointer;
-    padding: 4px 8px;
-}
-
-.time-based-popup .modal-content,
-.exit-intent-popup .modal-content {
-    max-width: 480px;
-}
-
-.time-based-header,
-.exit-intent-header {
-    background: linear-gradient(135deg, #f59e0b, #ea580c);
-    color: #fff;
-    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-}
-
-.time-based-header h2,
-.exit-intent-header h2 {
-    color: #fff;
-}
-
 .success-modal .modal-content {
     text-align: center;
 }

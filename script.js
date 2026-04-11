@@ -461,20 +461,6 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 
-
-
-// Parallax effect for hero section
-window.addEventListener('scroll', function() {
-    const scrolled = window.pageYOffset;
-    const hero = document.querySelector('.hero');
-    const heroContent = document.querySelector('.hero-content');
-    
-    if (hero && heroContent) {
-        const rate = scrolled * -0.5;
-        heroContent.style.transform = `translateY(${rate}px)`;
-    }
-});
-
 // Floating cards animation
 function animateFloatingCards() {
     const cards = document.querySelectorAll('.floating-card');
@@ -652,18 +638,6 @@ document.addEventListener('DOMContentLoaded', function() {
         if (window.innerWidth > 768) setOpen(false);
     });
 })();
-
-// Add loading animation
-window.addEventListener('load', function() {
-    document.body.style.opacity = '0';
-    document.body.style.transition = 'opacity 0.5s ease';
-    
-    setTimeout(() => {
-        document.body.style.opacity = '1';
-    }, 100);
-});
-
-
 
 // Form field focus effects
 document.querySelectorAll('.form-group input, .form-group select, .form-group textarea').forEach(field => {

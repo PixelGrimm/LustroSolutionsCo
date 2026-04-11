@@ -1115,6 +1115,14 @@ img {
     transform: translateY(0);
 }
 
+/* Hero: no slide/fade-in or scroll-driven motion — keep copy + image static */
+.hero .fade-up,
+.hero .fade-up.visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+}
+
 /* —— Mobile —— */
 @media (max-width: 960px) {
     .hero-grid,

@@ -74,7 +74,7 @@
         }
     </style>
 </head>
-<body class="bg-navy text-white" x-data="{ mobileMenuOpen: false, exitPopupOpen: false }" @mouseleave.window="if(!exitPopupOpen && window.scrollY < 100) exitPopupOpen = true">
+<body class="bg-navy text-white" x-data="{ mobileMenuOpen: false }">
     
     <!-- Sticky Header -->
     <header class="fixed top-0 left-0 right-0 bg-navy/95 backdrop-blur-sm z-50 border-b border-teal/20">
@@ -482,20 +482,6 @@
         <span class="font-bold text-lg hidden sm:inline-block">WhatsApp Us</span>
         <span class="font-bold text-lg sm:hidden">Chat</span>
     </a>
-
-    <!-- Exit Intent Popup -->
-    <div x-show="exitPopupOpen" x-cloak @click.away="exitPopupOpen = false" class="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
-        <div class="bg-navy border-2 border-teal rounded-lg p-8 max-w-md w-full text-center">
-            <button @click="exitPopupOpen = false" class="absolute top-4 right-4 text-gray-400 hover:text-white">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-            </button>
-            <h3 class="text-3xl font-bold mb-4">Wait! Claim 20% Off</h3>
-            <p class="text-gray-300 mb-6">Get 20% off your first clean with code <span class="text-teal font-bold">FIRST20</span></p>
-            <button onclick="document.getElementById('contact-form').scrollIntoView({behavior:'smooth'}); exitPopupOpen = false" class="bg-teal text-navy px-8 py-4 rounded-full text-xl font-bold hover:bg-teal/90 transition w-full">
-                Claim Your Discount
-            </button>
-        </div>
-    </div>
 
     <!-- JSON-LD Schema -->
     <script type="application/ld+json">

@@ -1130,10 +1130,6 @@ img {
         grid-template-columns: 1fr;
     }
 
-    .book-card {
-        order: -1;
-    }
-
     .value-grid {
         grid-template-columns: repeat(2, 1fr);
     }

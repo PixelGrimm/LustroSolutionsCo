@@ -335,12 +335,11 @@ img {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 56px;
-    height: 56px;
+    width: 64px;
+    height: 64px;
     flex-shrink: 0;
     border-radius: var(--radius-lg);
-    background: var(--bg-white);
-    border: 1px solid var(--border);
+    background: #fff;
     overflow: hidden;
 }
 

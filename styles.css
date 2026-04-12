@@ -339,7 +339,8 @@ img {
     height: 56px;
     flex-shrink: 0;
     border-radius: var(--radius-lg);
-    background: #0a0a0a;
+    background: var(--bg-white);
+    border: 1px solid var(--border);
     overflow: hidden;
 }
 

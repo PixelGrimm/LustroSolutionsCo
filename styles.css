@@ -91,6 +91,42 @@ img {
     color: #ffb3b8;
 }
 
+.top-bar-contact {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.top-bar .top-bar-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #25d366;
+    color: #fff !important;
+    font-size: 1.125rem;
+    line-height: 1;
+    text-decoration: none;
+    transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.top-bar .top-bar-whatsapp:hover {
+    color: #fff !important;
+    filter: brightness(1.08);
+    transform: scale(1.06);
+    box-shadow: 0 3px 10px rgba(37, 211, 102, 0.45);
+}
+
+.top-bar .top-bar-whatsapp:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
 /* —— Buttons —— */
 .btn {
     display: inline-flex;

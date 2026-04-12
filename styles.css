@@ -303,6 +303,98 @@ img {
     border-bottom: 1px solid var(--border);
 }
 
+/* Cross-link to dedicated window cleaning brand (homepage only) */
+.sister-site-banner {
+    margin-bottom: 28px;
+}
+
+.sister-site-banner-link {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 20px;
+    padding: 16px 18px;
+    background: var(--bg-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    color: var(--charcoal-mid);
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.sister-site-banner-link:hover {
+    border-color: #c5d4e0;
+    box-shadow: var(--shadow-md);
+}
+
+.sister-site-banner-link:hover .sister-site-banner-cta {
+    color: var(--dyno-red);
+}
+
+.sister-site-banner-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(145deg, #e8f4fc 0%, #d4e8f7 100%);
+    color: #0a5f8c;
+    font-size: 1.125rem;
+}
+
+.sister-site-banner-body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    min-width: min(100%, 220px);
+    text-align: left;
+}
+
+.sister-site-banner-title {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--charcoal);
+}
+
+.sister-site-banner-meta {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+}
+
+.sister-site-banner-meta strong {
+    color: var(--charcoal-mid);
+    font-weight: 700;
+}
+
+.sister-site-banner-cta {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--charcoal-mid);
+    white-space: nowrap;
+    transition: color var(--transition);
+}
+
+.sister-site-banner-cta i {
+    font-size: 0.75rem;
+    margin-left: 4px;
+    opacity: 0.85;
+}
+
+@media (max-width: 600px) {
+    .sister-site-banner-link {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .sister-site-banner-cta {
+        white-space: normal;
+    }
+}
+
 .hero-grid {
     display: grid;
     grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.82fr);
